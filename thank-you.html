@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Спасибо — Скачать</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <img src="assets/logo.svg" alt="BurmaldaVizuals" class="logo" />
+      <div>
+        <h1>BurmaldaVizuals</h1>
+        <p class="tag">Спасибо за покупку</p>
+      </div>
+    </div>
+    <button id="theme-toggle" aria-label="Переключить тему" class="theme-toggle">🌙</button>
+  </header>
+
+  <main class="container thank">
+    <h1>Спасибо за покупку!</h1>
+    <p>Если оплата прошла успешно, вы получите ссылку для скачивания по email.</p>
+    <p>Если вы тестируете локально и хотите проверить загрузку, перейдите по <code>/download/&lt;token&gt;</code> на бэкенде.</p>
+    <p class="note">Если скачивание недоступно — пришлите мне чек или сообщение.</p>
+    <p><a class="download" href="index.html">Вернуться к товару</a></p>
+  </main>
+
+  <script>
+    (function(){
+      const btn = document.getElementById('theme-toggle');
+      const current = localStorage.getItem('theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if(current==='dark') document.documentElement.classList.add('dark');
+      function updateButton(){ btn.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙'; }
+      updateButton();
+      btn.addEventListener('click', ()=>{
+        document.documentElement.classList.toggle('dark');
+        const isDark = document.documentElement.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        updateButton();
+      });
+    })();
+  </script>
+</body>
+</html>

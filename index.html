@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BurmaldaVizuals — Визуалы за $1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <img src="assets/logo.svg" alt="BurmaldaVizuals" class="logo" />
+      <div>
+        <h1>BurmaldaVizuals</h1>
+        <p class="tag">Быстрые качественные визуалы для ваших проектов — $1 за набор</p>
+      </div>
+    </div>
+    <button id="theme-toggle" aria-label="Переключить тему" class="theme-toggle">🌙</button>
+  </header>
+
+  <main class="container">
+    <section class="product">
+      <div class="preview">
+        <img src="assets/visual-sample.svg" alt="Превью визуала" style="width:100%;border-radius:12px;display:block;"/>
+      </div>
+
+      <div class="meta">
+        <h2>Набор визуалов</h2>
+        <p>Комплект PNG / JPG / PSD (по желанию). Моментальная цифровая доставка после оплаты.</p>
+        <p class="price"><strong>$1.00</strong></p>
+
+        <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+          <input type="hidden" name="cmd" value="_xclick">
+          <input type="hidden" name="business" value="kshapkonikolay@gmail.com">
+          <input type="hidden" name="item_name" value="Набор визуалов">
+          <input type="hidden" name="amount" value="1.00">
+          <input type="hidden" name="currency_code" value="USD">
+          <input type="hidden" name="return" value="thank-you.html">
+          <button class="buy" type="submit">Купить за $1</button>
+        </form>
+
+        <p class="note">Замените значение поля <code>business</code> в форме на ваш PayPal email перед публикацией.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Если после оплаты вы не увидите файл — напишите продавцу.</p>
+  </footer>
+
+  <script>
+    // Theme toggle: remembers choice in localStorage
+    (function(){
+      const btn = document.getElementById('theme-toggle');
+      const current = localStorage.getItem('theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if(current==='dark') document.documentElement.classList.add('dark');
+      function updateButton(){ btn.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙'; }
+      updateButton();
+      btn.addEventListener('click', ()=>{
+        document.documentElement.classList.toggle('dark');
+        const isDark = document.documentElement.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        updateButton();
+      });
+    })();
+  </script>
+</body>
+</html>

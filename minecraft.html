@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BurmaldaVizuals — Minecraft Pack</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <img src="assets/logo.svg" alt="BurmaldaVizuals" class="logo" />
+      <div>
+        <h1>BurmaldaVizuals — Minecraft Pack</h1>
+        <p class="tag">Набор визуалов для Minecraft — инструкция по установке</p>
+      </div>
+    </div>
+    <a class="download" href="#build">Скачать / собрать пакет</a>
+  </header>
+
+  <main class="container">
+    <section class="product">
+      <div class="preview">
+        <img src="assets/visual-sample.svg" alt="Preview" style="width:100%;border-radius:12px;display:block;"/>
+      </div>
+      <div class="meta">
+        <h2>Установка в Minecraft (Java)</h2>
+        <ol>
+          <li>Соберите пакет: запустите `build_pack.ps1` в корне проекта (Windows PowerShell):
+            <pre>.
+cd "c:\Users\switc\Новая папка"
+.
+./build_pack.ps1
+            </pre>
+          </li>
+          <li>После создания `assets/visuals-minecraft.zip` скопируйте его в папку `%appdata%\.minecraft\resourcepacks`.</li>
+          <li>Запустите Minecraft Java → Options → Resource Packs → включите пакет.</li>
+        </ol>
+
+        <h3>Установка в Minecraft (Bedrock)</h3>
+        <p>Для Bedrock используйте платформу, поддерживающую загрузку .mcpack — преобразуйте ZIP в .mcpack вручную или используйте инструменты конвертации. Я могу помочь с конвертацией при желании.</p>
+
+        <h3 id="build">Собрать ZIP-пакет (быстро)</h3>
+        <p>PowerShell (Windows):</p>
+        <pre>
+Compress-Archive -Path "minecraft-pack\*" -DestinationPath "assets\visuals-minecraft.zip" -Force
+        </pre>
+        <p>Или запустите `build_pack.ps1` (он выполняет ту же команду).</p>
+
+        <p class="note">Если хотите, могу автоматически сгенерировать несколько вариаций текстур и упаковать их в ZIP — скажите, сколько и в каком стиле.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">&copy; BurmaldaVizuals</footer>
+</body>
+</html>

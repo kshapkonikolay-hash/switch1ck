@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: burmaldavizuals-site
+    env: node
+    plan: free
+    branch: main
+    buildCommand: "npm install"
+    startCommand: "npm start"
+    autoDeploy: true
+    envVars:
+      - key: ADMIN_SECRET
+        value: ""
+        sync: false
+      - key: PUBLIC_BASE_URL
+        value: ""
+        sync: false
+      - key: PAYPAL_MODE
+        value: "sandbox"
+        sync: false
+      - key: PAYPAL_BUSINESS_EMAIL
+        value: "kshapkonikolay@gmail.com"
+        sync: false
+      - key: SMTP_HOST
+        value: ""
+        sync: false
+      - key: SMTP_PORT
+        value: ""
+        sync: false
+      - key: SMTP_USER
+        value: ""
+        sync: false
+      - key: SMTP_PASS
+        value: ""
+        sync: false

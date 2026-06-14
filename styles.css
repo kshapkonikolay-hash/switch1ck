@@ -1,0 +1,42 @@
+. *{box-sizing:border-box;font-family:'Poppins',Segoe UI,Roboto,Arial,sans-serif}
+:root{
+	--accent:#0ea5a4;
+	--accent-2:#7c3aed;
+	--bg:#f8fafc;
+	--card:#ffffff;
+	--text:#0f172a;
+	--muted:#6b7280;
+	--glass: rgba(255,255,255,0.6);
+}
+html.dark{ --bg:#0b1220; --card:#071025; --text:#e6eef8; --muted:#9aa6b2; --glass: rgba(255,255,255,0.04); }
+body{margin:0;background:linear-gradient(180deg,var(--bg),#ffffff);color:var(--text);transition:background .3s,color .3s}
+.site-header{display:flex;align-items:center;justify-content:space-between;padding:20px;border-bottom:1px solid rgba(0,0,0,0.04);background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff}
+.site-header h1{margin:0;font-size:28px}
+.header-inner{display:flex;align-items:center;gap:16px}
+.logo{height:64px;width:auto;border-radius:10px;box-shadow:0 8px 24px rgba(2,6,23,0.12);background:transparent;padding:4px}
+.tag{margin:6px 0 0;opacity:.95}
+.container{max-width:980px;margin:32px auto;padding:0 20px}
+.product{display:flex;gap:28px;align-items:flex-start}
+.preview{flex:1;min-width:320px}
+.meta{flex:1;background:var(--card);padding:20px;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.06);backdrop-filter: blur(6px)}
+.price{font-size:20px;color:var(--text);margin:8px 0}
+.buy{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;border:0;padding:12px 18px;font-size:16px;border-radius:12px;cursor:pointer;box-shadow:0 8px 20px rgba(124,58,237,0.18);transition:transform .15s ease, box-shadow .15s ease}
+.buy:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(124,58,237,0.22)}
+.note{color:var(--muted);font-size:13px}
+.site-footer{text-align:center;padding:28px 12px;color:var(--muted);font-size:13px}
+.thank{max-width:680px;margin:48px auto;text-align:center}
+.download{display:inline-block;margin:12px 0;padding:10px 16px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;border-radius:10px;text-decoration:none}
+
+/* Theme toggle */
+.theme-toggle{border:0;background:transparent;color:#fff;font-size:18px;padding:8px 12px;border-radius:8px;cursor:pointer;backdrop-filter: blur(6px)}
+
+/* small responsive */
+@media (max-width:800px){
+	.product{flex-direction:column}
+	.header-inner h1{font-size:20px}
+}
+
+/* subtle card animation */
+.preview svg{border-radius:12px;box-shadow:0 18px 40px rgba(2,6,23,0.08);transition:transform .4s ease}
+.preview svg:hover{transform:scale(1.02) translateY(-6px)}
+
